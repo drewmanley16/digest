@@ -464,6 +464,33 @@ export const resources = {
   // several render as a list, which is how one card can hold a whole guide.
   items: [
     {
+      slug: "favorite-job-boards",
+      icon: "checklist",
+      title: "My favorite job boards",
+      eyebrow: "Where I actually look for internships and jobs",
+      noun: "list",
+      blurb:
+        "The three job boards I check first: campus recruiting, AI-matched roles, and a running list of new internship postings.",
+      format: "3 links",
+      links: [
+        {
+          label: "Handshake",
+          note: "Campus recruiting. Employers here are hiring students from your school specifically.",
+          urlEnv: "RESOURCE_URL_HANDSHAKE",
+        },
+        {
+          label: "Jobright.ai",
+          note: "AI job matching that ranks openings against your resume.",
+          urlEnv: "RESOURCE_URL_JOBRIGHT",
+        },
+        {
+          label: "Intern List",
+          note: "A constantly updated list of new internship postings across tech.",
+          urlEnv: "RESOURCE_URL_INTERN_LIST",
+        },
+      ],
+    },
+    {
       slug: "learn-ml-in-a-week",
       icon: "lecture",
       title: "Learn ML in a week",
