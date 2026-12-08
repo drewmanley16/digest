@@ -13,7 +13,7 @@ export default function ResourcesPage() {
   return (
     <main className="fade-in flex-1">
       <Hero>
-        <h1 className=" font-sans text-4xl tracking-tight text-fg sm:text-5xl">
+        <h1 className="headline font-sans text-4xl font-semibold sm:text-6xl">
           {resources.headline}
         </h1>
 
@@ -30,9 +30,9 @@ export default function ResourcesPage() {
             <li key={item.slug}>
               <Link
                 href={`/resources/${item.slug}`}
-                className="group flex h-full flex-col border border-line p-6 transition-colors hover:border-accent"
+                className="glass glass-hover group flex h-full flex-col p-6"
               >
-                <span className="flex h-12 w-12 items-center justify-center border border-line text-accent transition-colors group-hover:border-accent">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-b from-white to-white/60 text-fg shadow-[0_0_0_1px_rgb(0_0_0/0.07),0_4px_12px_-4px_rgb(0_0_0/0.12)]">
                   <ResourceIcon name={item.icon} />
                 </span>
 
@@ -40,7 +40,7 @@ export default function ResourcesPage() {
                   {item.format}
                 </p>
 
-                <h2 className="mt-2 font-sans text-lg tracking-tight text-fg transition-colors group-hover:text-accent">
+                <h2 className="mt-2 font-sans text-lg font-medium tracking-tight text-fg">
                   {item.title}
                 </h2>
 

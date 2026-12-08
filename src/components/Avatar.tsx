@@ -6,7 +6,9 @@ import { profile } from "@/lib/site";
  * Until then it falls back to a monogram tile so the layout is already correct.
  */
 export function Avatar({ size, className = "" }: { size: number; className?: string }) {
-  const base = `border border-line bg-bg ${className}`;
+  // Rounded squircle by default; pass rounded-full for a circle.
+  const shape = className.includes("rounded") ? "" : "rounded-[28%]";
+  const base = `${shape} bg-white shadow-[0_0_0_1px_rgb(0_0_0/0.08),0_12px_30px_-12px_rgb(0_0_0/0.35)] ${className}`;
 
   if (profile.avatarSrc) {
     return (

@@ -12,22 +12,28 @@ export default async function HomePage() {
 
   return (
     <main className="fade-in flex-1">
-      <section className="px-5 pt-14 pb-16 sm:px-8 sm:pt-20 sm:pb-20">
+      <section className="px-5 pt-16 pb-12 sm:px-8 sm:pt-24 sm:pb-16">
         <div className="mx-auto flex w-full max-w-2xl flex-col items-center text-center">
-          <Avatar size={168} />
+          <div className="relative">
+            <div
+              aria-hidden="true"
+              className="absolute -inset-6 rounded-full bg-[radial-gradient(closest-side,rgb(255_255_255/0.9),transparent)] blur-2xl"
+            />
+            <Avatar size={152} className="relative rounded-full ring-4 ring-white/80" />
+          </div>
 
-          <h1 className="mt-8 font-sans text-3xl tracking-tight text-fg sm:text-5xl">
+          <h1 className="headline mt-10 font-sans text-4xl font-semibold sm:text-6xl">
             {home.headline}
           </h1>
 
-          <p className="mt-4 font-sans text-sm text-muted">{home.byline}</p>
+          <p className="chip mt-5 px-3 py-1 font-sans text-xs text-muted">{home.byline}</p>
 
-          <p className="mt-6 max-w-[52ch] leading-relaxed text-muted">
+          <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-muted">
             {home.subhead}
           </p>
 
           <div className="mt-8">
-            <Button href="#subscribe">{home.heroCta}</Button>
+            <Button href="#subscribe" size="lg">{home.heroCta}</Button>
           </div>
 
           <ul className="mt-8 flex items-center gap-3">
@@ -38,7 +44,7 @@ export default async function HomePage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className="flex h-10 w-10 items-center justify-center rounded-sm border border-line text-muted transition-colors hover:border-accent hover:text-accent"
+                  className="chip flex h-10 w-10 items-center justify-center text-muted transition-all hover:-translate-y-0.5 hover:bg-white/70 hover:text-fg"
                 >
                   <SocialIcon name={social.icon} />
                 </a>
@@ -48,9 +54,9 @@ export default async function HomePage() {
 
           <div
             id="subscribe"
-            className="mt-12 flex w-full scroll-mt-24 flex-col items-center border-t border-line pt-12"
+            className="glass mt-14 flex w-full scroll-mt-28 flex-col items-center px-5 py-10 sm:px-10 sm:py-12"
           >
-            <h2 className="font-sans text-2xl tracking-tight text-fg sm:text-3xl">
+            <h2 className="font-sans text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
               {home.subscribeHeading}
             </h2>
             <p className="mt-3 mb-8 text-sm text-muted">
@@ -69,7 +75,7 @@ export default async function HomePage() {
       </section>
 
       <Section>
-        <h2 className="text-center font-sans text-2xl tracking-tight text-fg sm:text-3xl">
+        <h2 className="headline text-center font-sans text-3xl font-semibold sm:text-4xl">
           {home.letter.heading}
         </h2>
 
@@ -77,8 +83,8 @@ export default async function HomePage() {
           <Letter />
         </div>
 
-        <div className="mt-12 flex flex-col items-center border-t border-line pt-12 text-center">
-          <h3 className="font-sans text-xl tracking-tight text-fg">
+        <div className="mt-16 flex flex-col items-center text-center">
+          <h3 className="font-sans text-2xl font-semibold tracking-tight text-fg">
             {home.letterCta.heading}
           </h3>
 

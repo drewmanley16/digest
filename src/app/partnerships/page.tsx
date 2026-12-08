@@ -20,7 +20,7 @@ export default function PartnershipsPage() {
       <Hero>
         <Eyebrow>{partnerships.eyebrow}</Eyebrow>
 
-        <h1 className="mt-5 font-sans text-4xl tracking-tight text-fg sm:text-5xl">
+        <h1 className="headline mt-6 font-sans text-4xl font-semibold sm:text-6xl">
           {partnerships.headline}
         </h1>
 
@@ -36,7 +36,7 @@ export default function PartnershipsPage() {
               {kit.categories.map((category) => (
                 <li
                   key={category}
-                  className="rounded-sm border border-line px-3 py-1 font-mono text-xs tracking-wide text-muted uppercase"
+                  className="chip px-3 py-1 font-mono text-xs tracking-wide text-muted uppercase"
                 >
                   {category}
                 </li>
@@ -46,7 +46,7 @@ export default function PartnershipsPage() {
             <p className="mt-6 font-mono text-xs tracking-[0.14em] text-muted uppercase">
               {kit.totalFollowersLabel}
             </p>
-            <p className="mt-2 font-mono text-4xl tracking-tight text-fg">
+            <p className="mt-2 font-sans text-4xl font-semibold tracking-tighter text-fg tabular-nums">
               {kit.totalFollowers}
             </p>
 
@@ -79,13 +79,13 @@ export default function PartnershipsPage() {
       <Section>
         <Label>What I offer</Label>
 
-        <div className="mt-6 grid grid-cols-1 gap-px bg-line sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {partnerships.offerings.map((offering) => (
-            <div key={offering.title} className="bg-bg p-6">
-              <span className="inline-flex border border-line p-2 text-accent">
+            <div key={offering.title} className="glass p-6">
+              <span className="inline-flex glass p-2 text-accent">
                 <OfferingIcon name={offering.icon} />
               </span>
-              <h3 className="mt-4 font-mono text-base text-fg">
+              <h3 className="mt-4 font-sans text-base font-medium tracking-tight text-fg">
                 {offering.title}
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-muted">
@@ -97,8 +97,8 @@ export default function PartnershipsPage() {
       </Section>
 
       <Section>
-        <div className="border border-line p-6 sm:p-8">
-          <h2 className="font-sans text-2xl tracking-tight text-fg">
+        <div className="glass p-6 sm:p-8">
+          <h2 className="font-sans text-2xl font-semibold tracking-tight text-fg">
             {partnerships.reasonsLabel}
           </h2>
 
@@ -127,7 +127,7 @@ export default function PartnershipsPage() {
       </Section>
 
       <Section>
-        <h2 className="font-sans text-2xl tracking-tight text-fg">
+        <h2 className="font-sans text-2xl font-semibold tracking-tight text-fg">
           {partnerships.faqLabel}
         </h2>
 
@@ -137,7 +137,7 @@ export default function PartnershipsPage() {
       </Section>
 
       <Section>
-        <h2 className="font-sans text-2xl tracking-tight text-fg sm:text-3xl">
+        <h2 className="font-sans text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
           {partnerships.closing.headline}
         </h2>
 

@@ -28,18 +28,18 @@ export function LatestIssue({
       href={post.url}
       target="_blank"
       rel="noopener noreferrer"
-      className={`group block border border-line p-5 text-left transition-colors hover:border-accent ${className}`}
+      className={`glass glass-hover group block p-5 text-left ${className}`}
     >
       <p className="font-mono text-xs tracking-[0.14em] text-muted uppercase">
         {newsletter.latestIssueLabel}
         {date ? ` · ${date}` : ""}
       </p>
 
-      <p className="mt-3 font-sans text-base text-fg transition-colors group-hover:text-accent">
+      <p className="mt-3 font-sans text-base font-medium tracking-tight text-fg">
         {post.title}
       </p>
 
-      <p className="mt-3 font-sans text-sm text-accent">
+      <p className="mt-3 font-sans text-sm text-accent transition-transform group-hover:translate-x-0.5">
         {newsletter.latestIssueCta}
       </p>
     </a>

@@ -17,7 +17,7 @@ export default async function NewsletterPage() {
   return (
     <main className="fade-in flex-1">
       <Hero>
-        <h1 className=" font-sans text-4xl tracking-tight text-fg sm:text-5xl">
+        <h1 className="headline font-sans text-4xl font-semibold sm:text-6xl">
           {newsletter.headline}
         </h1>
 
@@ -48,7 +48,7 @@ export default async function NewsletterPage() {
       </Section>
 
       <Section>
-        <h2 className="font-sans text-xl tracking-tight text-fg">Questions</h2>
+        <h2 className="font-sans text-2xl font-semibold tracking-tight text-fg">Questions</h2>
 
         <div className="mt-6">
           <Faq items={newsletter.faq} />

@@ -3,7 +3,10 @@ import type { ReactNode } from "react";
 
 export function Eyebrow({ children }: { children: ReactNode }) {
   return (
-    <p className="font-mono text-sm tracking-wide text-accent">{children}</p>
+    <p className="chip inline-flex items-center gap-2 px-3 py-1 font-mono text-xs tracking-wide text-muted">
+      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
+      {children}
+    </p>
   );
 }
 
@@ -27,7 +30,7 @@ export function Section({
   return (
     <section
       id={id}
-      className={`border-t border-line px-5 py-16 sm:px-8 sm:py-20 ${className}`}
+      className={`px-5 py-12 sm:px-8 sm:py-16 ${className}`}
     >
       <div className="mx-auto w-full max-w-3xl">{children}</div>
     </section>
@@ -36,24 +39,25 @@ export function Section({
 
 export function Hero({ children }: { children: ReactNode }) {
   return (
-    <section className="px-5 pt-16 pb-16 sm:px-8 sm:pt-24 sm:pb-20">
+    <section className="px-5 pt-20 pb-12 sm:px-8 sm:pt-28 sm:pb-16">
       <div className="mx-auto w-full max-w-3xl">{children}</div>
     </section>
   );
 }
 
 const buttonBase =
-  "inline-flex items-center justify-center rounded-sm font-sans font-medium transition-colors";
+  "inline-flex items-center justify-center gap-2 rounded-full font-sans font-medium transition-all duration-200";
 
 const buttonSizes = {
-  default: "px-5 py-2.5 text-sm",
+  default: "h-10 px-5 text-sm",
   // For the one CTA on a page that has to be impossible to miss.
-  lg: "px-7 py-4 text-base",
+  lg: "h-12 px-7 text-base",
 };
 
 const buttonVariants = {
-  primary: "bg-accent text-bg hover:bg-accent/85",
-  secondary: "border border-line text-fg hover:border-accent hover:text-accent",
+  primary:
+    "btn-primary",
+  secondary: "chip text-fg hover:bg-white/70",
 };
 
 export function Button({

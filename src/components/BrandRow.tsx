@@ -19,7 +19,7 @@ export function BrandRow({ brands }: { brands: readonly Brand[] }) {
             // Both logos ship with light backgrounds baked in, so they sit on a
             // light tile rather than floating on the near-black page.
             <figure>
-              <div className="flex h-20 w-36 items-center justify-center bg-white p-3">
+              <div className="flex h-20 w-36 items-center justify-center overflow-hidden rounded-2xl bg-white p-3 shadow-[0_0_0_1px_rgb(0_0_0/0.06),0_8px_24px_-12px_rgb(0_0_0/0.12)]">
                 <Image
                   src={brand.logo}
                   alt={brand.name}
@@ -33,7 +33,7 @@ export function BrandRow({ brands }: { brands: readonly Brand[] }) {
               </figcaption>
             </figure>
           ) : (
-            <span className="inline-flex h-20 items-center border border-line px-5 font-mono text-sm text-muted">
+            <span className="glass inline-flex h-20 items-center px-5 font-mono text-sm text-muted">
               {brand.name}
             </span>
           )}

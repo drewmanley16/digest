@@ -22,8 +22,8 @@ export function OfferingIcon({ name }: { name: string }) {
       fill="none"
       stroke="currentColor"
       strokeWidth="1.5"
-      strokeLinecap="square"
-      strokeLinejoin="miter"
+      strokeLinecap="round"
+      strokeLinejoin="round"
       className="h-5 w-5"
     >
       {shapes.map((d) => (
@@ -77,8 +77,8 @@ export function ResourceIcon({ name }: { name: string }) {
       fill="none"
       stroke="currentColor"
       strokeWidth="1.5"
-      strokeLinecap="square"
-      strokeLinejoin="miter"
+      strokeLinecap="round"
+      strokeLinejoin="round"
       className="h-6 w-6"
     >
       {shapes.map((d) => (

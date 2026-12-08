@@ -51,7 +51,7 @@ export default async function ResourcePage({
       <Hero>
         <Eyebrow>{resource.eyebrow}</Eyebrow>
 
-        <h1 className="mt-5 font-sans text-4xl tracking-tight text-fg sm:text-5xl">
+        <h1 className="headline mt-6 font-sans text-4xl font-semibold sm:text-6xl">
           {resource.title}
         </h1>
 
@@ -62,10 +62,10 @@ export default async function ResourcePage({
 
       <Section>
         {unlocked && document ? (
-          <div className="border border-accent p-6 sm:p-8">
+          <div className="glass p-6 ring-1 ring-accent/20 sm:p-8">
             <Label>{resources.unlocked.label}</Label>
 
-            <h2 className="mt-4 font-sans text-2xl tracking-tight text-fg sm:text-3xl">
+            <h2 className="mt-4 font-sans text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
               {resources.unlocked.heading}
             </h2>
 
@@ -78,7 +78,7 @@ export default async function ResourcePage({
                 <h3 className="font-mono text-sm text-fg">
                   {document.template.title}
                 </h3>
-                <pre className="mt-4 overflow-x-auto whitespace-pre-wrap border border-line p-5 font-sans text-sm leading-relaxed text-muted">
+                <pre className="mt-4 overflow-x-auto whitespace-pre-wrap glass p-5 font-sans text-sm leading-relaxed text-muted">
                   {document.template.body.join("\n")}
                 </pre>
               </article>
@@ -88,7 +88,7 @@ export default async function ResourcePage({
                   <h3 className="font-mono text-sm text-fg">
                     {String(index + 1).padStart(2, "0")} {example.title}
                   </h3>
-                  <pre className="mt-4 overflow-x-auto whitespace-pre-wrap border border-line p-5 font-sans text-sm leading-relaxed text-muted">
+                  <pre className="mt-4 overflow-x-auto whitespace-pre-wrap glass p-5 font-sans text-sm leading-relaxed text-muted">
                     {example.body.join("\n")}
                   </pre>
                 </article>
@@ -96,10 +96,10 @@ export default async function ResourcePage({
             </div>
           </div>
         ) : unlocked && projects ? (
-          <div className="border border-accent p-6 sm:p-8">
+          <div className="glass p-6 ring-1 ring-accent/20 sm:p-8">
             <Label>{resources.unlocked.label}</Label>
 
-            <h2 className="mt-4 font-sans text-2xl tracking-tight text-fg sm:text-3xl">
+            <h2 className="mt-4 font-sans text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
               {resources.unlocked.heading}
             </h2>
 
@@ -109,8 +109,8 @@ export default async function ResourcePage({
 
             <div className="mt-8 space-y-6">
               {projects.items.map((project, index) => (
-                <article key={project.title} className="border border-line p-5 sm:p-6">
-                  <h3 className="font-sans text-lg tracking-tight text-fg">
+                <article key={project.title} className="glass p-5 sm:p-6">
+                  <h3 className="font-sans text-lg font-medium tracking-tight text-fg">
                     <span className="mr-3 font-mono text-xs text-muted">
                       {String(index + 1).padStart(2, "0")}
                     </span>
@@ -144,7 +144,7 @@ export default async function ResourcePage({
                     ))}
                   </dl>
 
-                  <p className="mt-6 border-l-2 border-accent pl-4 text-sm leading-relaxed text-muted">
+                  <p className="mt-6 rounded-r-xl border-l-2 border-accent bg-accent/[0.04] py-2 pr-3 pl-4 text-sm leading-relaxed text-muted">
                     <span className="font-medium text-fg">Bonus: </span>
                     {project.bonus}
                   </p>
@@ -153,10 +153,10 @@ export default async function ResourcePage({
             </div>
           </div>
         ) : unlocked && tracks ? (
-          <div className="border border-accent p-6 sm:p-8">
+          <div className="glass p-6 ring-1 ring-accent/20 sm:p-8">
             <Label>{resources.unlocked.label}</Label>
 
-            <h2 className="mt-4 font-sans text-2xl tracking-tight text-fg sm:text-3xl">
+            <h2 className="mt-4 font-sans text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
               {resources.unlocked.heading}
             </h2>
 
@@ -173,8 +173,8 @@ export default async function ResourcePage({
 
                   <div className="mt-4 space-y-4">
                     {track.projects.map((project, index) => (
-                      <article key={project.title} className="border border-line p-5 sm:p-6">
-                        <h3 className="font-sans text-lg tracking-tight text-fg">
+                      <article key={project.title} className="glass p-5 sm:p-6">
+                        <h3 className="font-sans text-lg font-medium tracking-tight text-fg">
                           <span className="mr-3 font-mono text-xs text-muted">
                             {String(index + 1).padStart(2, "0")}
                           </span>
@@ -199,10 +199,10 @@ export default async function ResourcePage({
             </div>
           </div>
         ) : unlocked ? (
-          <div className="border border-accent p-6 sm:p-8">
+          <div className="glass p-6 ring-1 ring-accent/20 sm:p-8">
             <Label>{resources.unlocked.label}</Label>
 
-            <h2 className="mt-4 font-sans text-2xl tracking-tight text-fg sm:text-3xl">
+            <h2 className="mt-4 font-sans text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
               {resources.unlocked.heading}
             </h2>
 
@@ -218,14 +218,14 @@ export default async function ResourcePage({
                       href={`/resources/${resource.slug}/open?link=${index}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-baseline gap-4 border border-line p-5 transition-colors hover:border-accent"
+                      className="glass glass-hover group flex items-baseline gap-4 p-5"
                     >
                       <span className="font-mono text-xs text-muted">
                         {String(index + 1).padStart(2, "0")}
                       </span>
 
                       <span className="flex-1">
-                        <span className="block font-sans text-base text-fg transition-colors group-hover:text-accent">
+                        <span className="block font-sans text-base text-fg">
                           {link.label} →
                         </span>
                         {link.note && (
@@ -255,10 +255,10 @@ export default async function ResourcePage({
             </p>
           </div>
         ) : (
-          <div className="border border-line p-6 sm:p-8">
+          <div className="glass p-6 sm:p-8">
             <Label>{resources.gate.label}</Label>
 
-            <h2 className="mt-4 font-sans text-2xl tracking-tight text-fg sm:text-3xl">
+            <h2 className="mt-4 font-sans text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
               {resources.gate.heading}
             </h2>
 
@@ -273,7 +273,7 @@ export default async function ResourcePage({
         <div className="mt-10">
           <Link
             href="/resources"
-            className="font-sans text-sm text-muted transition-colors hover:text-accent"
+            className="font-sans text-sm text-muted transition-colors hover:text-fg"
           >
             {resources.backLabel}
           </Link>

@@ -9,20 +9,20 @@ export function Nav() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-10 border-b border-line bg-bg/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-20 px-3 pt-3 sm:px-6 sm:pt-4">
       <nav
         aria-label="Main"
-        className="mx-auto flex w-full max-w-3xl items-center justify-between gap-4 px-5 py-3 sm:px-8"
+        className="glass mx-auto flex w-full max-w-3xl items-center justify-between gap-4 rounded-full py-2 pr-2 pl-2.5 sm:pl-3"
       >
         <Link href="/" className="flex items-center gap-2.5">
-          <Avatar size={28} />
-          <span className="font-mono text-sm text-fg sm:text-base">
+          <Avatar size={28} className="rounded-full" />
+          <span className="hidden font-sans text-sm font-semibold tracking-tight text-fg min-[420px]:inline">
             {profile.wordmark}
           </span>
         </Link>
 
-        <div className="flex items-center gap-4 sm:gap-8">
-          <ul className="flex items-center gap-3.5 font-sans text-sm sm:gap-6">
+        <div className="flex items-center gap-2 sm:gap-4">
+          <ul className="flex items-center font-sans text-sm">
             {nav.map((item) => {
               // Sub-pages count as active too, so /resources/<slug> still
               // highlights Resources.
@@ -35,9 +35,11 @@ export function Nav() {
                     href={item.href}
                     aria-current={isActive ? "page" : undefined}
                     className={
+                      `block rounded-full px-2.5 py-1.5 transition-colors sm:px-3.5 ${
                       isActive
-                        ? "text-accent underline underline-offset-4"
-                        : "text-muted transition-colors hover:text-fg"
+                        ? "bg-fg/[0.07] text-fg"
+                        : "text-muted hover:bg-fg/[0.04] hover:text-fg"
+                    }`
                     }
                   >
                     {item.label}
@@ -51,7 +53,7 @@ export function Nav() {
               links — the hero form sits right there anyway. */}
           <Link
             href="/newsletter#subscribe"
-            className="hidden rounded-sm bg-accent px-3.5 py-2 font-sans text-xs font-medium tracking-wide text-bg uppercase transition-colors hover:bg-accent/85 sm:inline-block"
+            className="hidden btn-primary rounded-full px-4 py-2 font-sans text-sm font-medium sm:inline-block"
           >
             {profile.navCta}
           </Link>

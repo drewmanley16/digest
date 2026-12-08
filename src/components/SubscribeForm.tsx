@@ -32,9 +32,9 @@ export function SubscribeForm({
   if (state.status === "done") {
     return (
       <div
-        className={`flex flex-col border border-accent p-6 ${alignment} ${className}`}
+        className={`glass flex flex-col p-6 ${alignment} ${className}`}
       >
-        <p className="font-sans text-lg text-fg">{newsletter.form.doneTitle}</p>
+        <p className="font-sans text-lg font-semibold tracking-tight text-fg">{newsletter.form.doneTitle}</p>
         <p className="mt-2 max-w-[42ch] text-sm leading-relaxed text-muted">
           {newsletter.form.doneBody}
         </p>
@@ -57,13 +57,13 @@ export function SubscribeForm({
           autoComplete="email"
           placeholder={newsletter.form.placeholder}
           aria-describedby={state.error ? `error-${source}` : undefined}
-          className="w-full rounded-sm border border-line bg-transparent px-4 py-3 font-sans text-sm text-fg placeholder:text-muted focus:border-accent focus:outline-none"
+          className="field h-12 w-full px-5 font-sans text-sm text-fg placeholder:text-muted"
         />
 
         <button
           type="submit"
           disabled={pending}
-          className="shrink-0 rounded-sm bg-accent px-6 py-3 font-sans text-sm font-medium text-bg transition-colors hover:bg-accent/85 disabled:opacity-60"
+          className="h-12 shrink-0 rounded-full btn-primary px-6 font-sans text-sm font-medium disabled:opacity-60"
         >
           {pending ? newsletter.form.pendingButton : newsletter.form.button}
         </button>

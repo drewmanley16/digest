@@ -28,13 +28,13 @@ export function ResourceGate({ slug, noun }: { slug: string; noun: string }) {
           autoComplete="email"
           placeholder={resources.gate.placeholder}
           aria-describedby={state.error ? "unlock-error" : undefined}
-          className="w-full rounded-sm border border-line bg-transparent px-4 py-2.5 font-sans text-sm text-fg placeholder:text-muted focus:border-accent focus:outline-none"
+          className="field h-12 w-full px-5 font-sans text-sm text-fg placeholder:text-muted"
         />
 
         <button
           type="submit"
           disabled={pending}
-          className="shrink-0 rounded-sm bg-accent px-5 py-2.5 font-sans font-medium text-sm text-bg transition-colors hover:bg-accent/85 disabled:opacity-60"
+          className="h-12 shrink-0 rounded-full btn-primary px-6 font-sans text-sm font-medium disabled:opacity-60"
         >
           {pending
             ? resources.gate.pendingButton
