@@ -1,5 +1,6 @@
 import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
+import { publicResourceUrls } from "@/lib/resource-urls.server";
 import { resources } from "@/lib/site";
 
 /**
@@ -17,12 +18,13 @@ export function findResource(slug: string): Resource | undefined {
 export type ResourceLink = { label: string; note: string; url: string };
 
 /**
- * The links whose env var is actually set. A resource with a missing env var
- * drops that link rather than rendering a dead button.
+ * The links that resolve to a URL: the env var named by `urlEnv` wins, then
+ * the public link list. A link that resolves to nothing is dropped rather
+ * than rendering a dead button.
  */
 export function resourceLinks(resource: Resource): ResourceLink[] {
   return resource.links.flatMap((link) => {
-    const url = process.env[link.urlEnv];
+    const url = process.env[link.urlEnv] ?? publicResourceUrls[link.urlEnv];
     return url ? [{ label: link.label, note: link.note, url }] : [];
   });
 }

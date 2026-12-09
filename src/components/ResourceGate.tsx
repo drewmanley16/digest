@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { unlock, type UnlockState } from "@/app/resources/[slug]/actions";
-import { resources } from "@/lib/site";
+import { resourceGate } from "@/lib/site";
 
 const initialState: UnlockState = {};
 
@@ -26,7 +26,7 @@ export function ResourceGate({ slug, noun }: { slug: string; noun: string }) {
           type="email"
           required
           autoComplete="email"
-          placeholder={resources.gate.placeholder}
+          placeholder={resourceGate.placeholder}
           aria-describedby={state.error ? "unlock-error" : undefined}
           className="field h-12 w-full px-5 font-sans text-sm text-fg placeholder:text-muted"
         />
@@ -37,8 +37,8 @@ export function ResourceGate({ slug, noun }: { slug: string; noun: string }) {
           className="h-12 shrink-0 rounded-full btn-primary px-6 font-sans text-sm font-medium disabled:opacity-60"
         >
           {pending
-            ? resources.gate.pendingButton
-            : resources.gate.button.replace("{noun}", noun)}
+            ? resourceGate.pendingButton
+            : resourceGate.button.replace("{noun}", noun)}
         </button>
       </div>
 
