@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { GuideDoc } from "@/components/GuideDoc";
 import { ResourceGate } from "@/components/ResourceGate";
-import { Button, Eyebrow, Hero, Label, Section } from "@/components/ui";
+import { Button, Hero, Label, Section } from "@/components/ui";
 import {
   findResource,
   isUnlockToken,
@@ -44,14 +45,14 @@ export default async function ResourcePage({
   const document = "document" in resource ? resource.document : undefined;
   const projects = "projects" in resource ? resource.projects : undefined;
   const tracks = "tracks" in resource ? resource.tracks : undefined;
+  const guide = "guide" in resource ? resource.guide : undefined;
   const bundled = links.length > 1;
 
   return (
     <main className="fade-in flex-1">
       <Hero>
-        <Eyebrow>{resource.eyebrow}</Eyebrow>
 
-        <h1 className="headline mt-6 font-sans text-4xl font-semibold sm:text-6xl">
+        <h1 className="headline font-sans text-4xl font-semibold sm:text-6xl">
           {resource.title}
         </h1>
 
@@ -151,6 +152,20 @@ export default async function ResourcePage({
                 </article>
               ))}
             </div>
+          </div>
+        ) : unlocked && guide ? (
+          <div className="glass p-6 ring-1 ring-accent/20 sm:p-8">
+            <Label>{resources.unlocked.label}</Label>
+
+            <h2 className="mt-4 font-sans text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
+              {resources.unlocked.heading}
+            </h2>
+
+            <p className="mt-4 max-w-[60ch] leading-relaxed text-muted">
+              {guide.intro}
+            </p>
+
+            <GuideDoc guide={guide} />
           </div>
         ) : unlocked && tracks ? (
           <div className="glass p-6 ring-1 ring-accent/20 sm:p-8">

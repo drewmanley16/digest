@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ResourceIcon } from "@/components/Icons";
 import { Hero, Label, Section } from "@/components/ui";
-import { resources } from "@/lib/site";
+import { inspo, resources } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "digest.md · resources",
@@ -21,6 +21,25 @@ export default function ResourcesPage() {
           {resources.subhead}
         </p>
       </Hero>
+
+      <Section className="pt-0 sm:pt-0">
+        <Link
+          href="/projects"
+          className="glass glass-hover group flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8"
+        >
+          <div>
+            <h2 className="font-sans text-2xl font-semibold tracking-tight text-fg">
+              {inspo.resourcesBanner.heading}
+            </h2>
+            <p className="mt-2 max-w-[48ch] text-sm leading-relaxed text-muted">
+              {inspo.resourcesBanner.body}
+            </p>
+          </div>
+          <span className="btn-primary inline-flex h-10 shrink-0 items-center justify-center rounded-full px-5 font-sans text-sm font-medium">
+            {inspo.resourcesBanner.cta}
+          </span>
+        </Link>
+      </Section>
 
       <Section>
         <Label>{resources.indexLabel}</Label>

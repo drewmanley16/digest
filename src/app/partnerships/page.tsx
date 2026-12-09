@@ -4,7 +4,7 @@ import { BrandRow } from "@/components/BrandRow";
 import { Faq } from "@/components/Faq";
 import { OfferingIcon } from "@/components/Icons";
 import { SocialIcon } from "@/components/SocialIcons";
-import { Button, Eyebrow, Hero, Label, Section } from "@/components/ui";
+import { Button, Hero, Label, Section } from "@/components/ui";
 import { partnerships } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -18,9 +18,8 @@ export default function PartnershipsPage() {
   return (
     <main className="fade-in flex-1">
       <Hero>
-        <Eyebrow>{partnerships.eyebrow}</Eyebrow>
 
-        <h1 className="headline mt-6 font-sans text-4xl font-semibold sm:text-6xl">
+        <h1 className="headline font-sans text-4xl font-semibold sm:text-6xl">
           {partnerships.headline}
         </h1>
 

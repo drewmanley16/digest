@@ -63,6 +63,17 @@ const resourcePaths: Record<string, string[]> = {
     "m8 12 2 2 3.5-3.5",
     "M8 17h8",
   ],
+  // Speech bubble with lines of a story.
+  story: ["M4 4h16v12H10l-4 4v-4H4z", "M8 8h8", "M8 12h5"],
+  // A paper with a folded corner and lines of text.
+  paper: ["M14 3H6v18h12V7l-4-4Z", "M14 3v4h4", "M9 12h6", "M9 16h6"],
+  code: ["m8 7-5 5 5 5", "m16 7 5 5-5 5", "m14 4-4 16"],
+  cap: ["m12 4 10 5-10 5L2 9l10-5Z", "M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5", "M22 9v6"],
+  database: [
+    "M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3Z",
+    "M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6",
+    "M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3",
+  ],
 };
 
 export function ResourceIcon({ name }: { name: string }) {

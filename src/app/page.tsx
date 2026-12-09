@@ -26,7 +26,7 @@ export default async function HomePage() {
             {home.headline}
           </h1>
 
-          <p className="chip mt-5 px-3 py-1 font-sans text-xs text-muted">{home.byline}</p>
+          <p className="mt-4 font-sans text-sm text-muted">{home.byline}</p>
 
           <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-muted">
             {home.subhead}

@@ -130,11 +130,11 @@ export const partnerships = {
   profile: {
     categories: ["AI & Tech", "Developer Tools", "Education"],
     totalFollowersLabel: "Total followers",
-    // Instagram 7,148 + LinkedIn 3,281.
-    totalFollowers: "10,429",
+    // Instagram 7,753 + LinkedIn 3,399.
+    totalFollowers: "11,152",
     platforms: [
-      { icon: "instagram", label: "Instagram", value: "7,148" },
-      { icon: "linkedin", label: "LinkedIn", value: "3,281" },
+      { icon: "instagram", label: "Instagram", value: "7,753" },
+      { icon: "linkedin", label: "LinkedIn", value: "3,399" },
     ],
     ctaLabel: "View media kit →",
     aboutLabel: "About me",
@@ -150,6 +150,8 @@ export const partnerships = {
     { name: "Devmaxx", logo: "/brands/devmaxx.png" as string | null },
     { name: "Jobright", logo: "/brands/jobright.jpeg" as string | null },
     { name: "Fish Audio", logo: "/brands/fish-audio.jpeg" as string | null },
+    { name: "AWS", logo: "/brands/aws.svg" as string | null },
+    { name: "MoonPay", logo: "/brands/moonpay.svg" as string | null },
   ],
 
   platformStats: [
@@ -159,14 +161,14 @@ export const partnerships = {
       handle: "@drewisliving",
       note: "Last 30 days",
       metrics: [
-        { label: "Followers", value: "7,148" },
+        { label: "Followers", value: "7,753" },
         { label: "Views", value: "366,670" },
         { label: "Viewers", value: "218,223" },
         { label: "Interactions", value: "34,929" },
         { label: "Accounts engaged", value: "23,185" },
-        { label: "Profile activity", value: "3,661" },
-        { label: "Profile visits", value: "3,398" },
-        { label: "External link taps", value: "263" },
+        { label: "Profile activity", value: "1,824" },
+        { label: "Profile visits", value: "1,759" },
+        { label: "External link taps", value: "65" },
       ],
     },
     {
@@ -175,7 +177,7 @@ export const partnerships = {
       handle: "drewmanley",
       note: "Last 90 days · to 3 Sep 2026",
       metrics: [
-        { label: "Followers", value: "3,281" },
+        { label: "Followers", value: "3,399" },
         { label: "Impressions", value: "319,865" },
         { label: "Members reached", value: "152,387" },
         { label: "Out-of-network reach", value: "92%" },
@@ -339,18 +341,18 @@ export const mediaKit = {
   headline:
     "AI, CS, and tech-career content for students and early-career engineers.",
   subhead:
-    "I run @drewisliving, where I make short-form videos about AI, CS, software engineering, tech careers, recruiting, and student opportunities. The account is at 7.1K+ followers and did over 366K views in the last 30 days.",
-  updatedLabel: "Updated October 2026",
+    "I run @drewisliving, where I make short-form videos about AI, CS, software engineering, tech careers, recruiting, and student opportunities. The account is at 7.7K+ followers and did over 366K views in the last 30 days.",
+  updatedLabel: "Updated December 2026",
   primaryCta: "Email Drew",
   secondaryCta: "Partnership options",
   snapshotLabel: "Snapshot",
   snapshot: [
-    { label: "Instagram followers", value: "7.1K+" },
+    { label: "Instagram followers", value: "7.7K+" },
     { label: "LinkedIn impressions", value: "319,865" },
     { label: "30-day views", value: "366,670" },
     { label: "30-day interactions", value: "34,929" },
     { label: "Accounts engaged", value: "23,185" },
-    { label: "External link taps", value: "263" },
+    { label: "External link taps", value: "65" },
   ],
   audienceLabel: "Audience",
   audienceIntro:
@@ -427,28 +429,37 @@ export const mediaKit = {
 };
 
 /**
- * Email-gated resources. The real file link never lives here — it would ship
- * to the browser with the rest of this file. Each item names an env var
- * (`urlEnv`) that holds the link; only lib/resources.server.ts reads it.
- * Adding a resource = one entry here + one env var, locally and on Vercel.
+ * Wording for the email gate. Its own export so the client components that
+ * render the gate import only this, not `resources` with all its gated
+ * content (a client import ships the whole object to the browser).
+ */
+export const resourceGate = {
+  label: "// locked",
+  heading: "Enter your email to unlock it",
+  // {noun} is filled from each item's `noun` field.
+  support:
+    "Type your email below and the {noun} opens. You'll also get digest.md, my weekly email on AI news and tools. Free, one a week, unsubscribe anytime.",
+  placeholder: "you@example.com",
+  button: "Unlock the {noun} →",
+  pendingButton: "Unlocking...",
+  error: "That didn't go through. Try again in a moment.",
+  invalidEmail: "Enter a valid email address.",
+};
+
+/**
+ * Email-gated resources. The real file link never lives here. Each item names
+ * a key (`urlEnv`) that lib/resources.server.ts resolves: first from the env
+ * var of that name, then from the public links in lib/resource-urls.server.ts.
+ * Private files (Google Docs) belong in env vars; public pages (papers, repos)
+ * can go in resource-urls.server.ts so no Vercel setup is needed.
+ * Never import `resources` from a client component: use `resourceGate`.
  */
 export const resources = {
   headline: "Resources",
   subhead:
     "Everything I've put together, free. Enter your email once and every one of them unlocks.",
   indexLabel: "Available now",
-  gate: {
-    label: "// locked",
-    heading: "Enter your email to unlock it",
-    // {noun} is filled from each item's `noun` field.
-    support:
-      "Type your email below and the {noun} opens. You'll also get digest.md, my weekly email on AI news and tools. Free, one a week, unsubscribe anytime.",
-    placeholder: "you@example.com",
-    button: "Unlock the {noun} →",
-    pendingButton: "Unlocking...",
-    error: "That didn't go through. Try again in a moment.",
-    invalidEmail: "Enter a valid email address.",
-  },
+  gate: resourceGate,
   unlocked: {
     label: "// unlocked",
     heading: "You're in",
@@ -463,6 +474,442 @@ export const resources = {
   // Every item carries a `links` array. One link renders as a single button;
   // several render as a list, which is how one card can hold a whole guide.
   items: [
+    {
+      slug: "behavioral-interview-prep",
+      icon: "story",
+      title: "Behavioral interview prep doc",
+      eyebrow: "Every question type, how to answer, and how to build a story bank",
+      noun: "prep doc",
+      blurb:
+        "The 8 kinds of behavioral questions with real examples of each, how to structure an answer the way interviewers score it, and a story bank template so you're ready for anything.",
+      format: "Full guide",
+      links: [],
+      guide: {
+        intro:
+          "Behavioral rounds decide more offers than people think. The technical round gets you to the table; this one decides whether a team wants to work with you. The good news: there are only about eight kinds of questions, and with six to eight solid stories ready you can answer almost any of them. Here's the whole system.",
+        method: {
+          title: "How to answer: STAR, weighted the way it's scored",
+          steps: [
+            {
+              label: "Situation · 10%",
+              body: "One or two sentences of context: the team, the project, the stakes. Skip the backstory.",
+            },
+            {
+              label: "Task · 10%",
+              body: "What you specifically owned. Not the team's goal, yours.",
+            },
+            {
+              label: "Action · 60%",
+              body: "Most of the answer. What you did, step by step, and why. Say \"I\", not \"we\", and include one moment where you weighed options and chose.",
+            },
+            {
+              label: "Result · 20%",
+              body: "What happened, with a number if you have one. Then one line on what you learned or would do differently.",
+            },
+          ],
+          tip: "Aim for about two minutes per answer. If they want more they'll ask, and the follow-ups are where good answers become great ones.",
+        },
+        categories: [
+          {
+            title: "Teamwork and collaboration",
+            testing: "Can people work with you when things are smooth and when they aren't?",
+            questions: [
+              "Tell me about a time you worked on a team to deliver something hard.",
+              "Describe a time a teammate wasn't pulling their weight. What did you do?",
+              "Tell me about a time you helped someone else succeed.",
+              "How do you work with people whose style is very different from yours?",
+            ],
+            tip: "Give the team credit, but make your own part unmistakable.",
+          },
+          {
+            title: "Conflict and disagreement",
+            testing: "Can you disagree without damaging the relationship, and commit once a call is made?",
+            questions: [
+              "Tell me about a time you disagreed with a teammate or manager.",
+              "Describe a conflict on a team and how it got resolved.",
+              "Tell me about a time you pushed back on a decision.",
+              "Tell me about a time you worked with someone difficult.",
+            ],
+            tip: "Never make the other person the villain. Show you understood their side, used evidence, and kept a working relationship.",
+          },
+          {
+            title: "Failure and mistakes",
+            testing: "Are you self-aware, and do you actually learn?",
+            questions: [
+              "Tell me about a time you failed.",
+              "Describe a mistake you made and how you handled it.",
+              "Tell me about a project that didn't go as planned.",
+              "What's a piece of feedback that was hard to hear?",
+            ],
+            tip: "Pick a real failure with real consequences, own it completely, and spend most of the answer on what you changed afterward. A fake failure is worse than no answer.",
+          },
+          {
+            title: "Leadership and initiative",
+            testing: "Do you step up without being asked?",
+            questions: [
+              "Tell me about a time you took the lead on something.",
+              "Describe a time you went beyond what was asked of you.",
+              "Tell me about something you started from scratch.",
+              "Tell me about a time you influenced people without having authority.",
+            ],
+            tip: "Leadership doesn't need a title. Running a hackathon team, fixing a broken process, or mentoring a classmate all count.",
+          },
+          {
+            title: "Problem solving and ambiguity",
+            testing: "How do you think when there's no clear answer?",
+            questions: [
+              "Tell me about a time you solved a hard problem.",
+              "Describe a time the requirements were unclear. What did you do?",
+              "Tell me about a decision you made without all the information.",
+              "Walk me through the hardest bug you've fixed.",
+            ],
+            tip: "Narrate your reasoning: what you tried first, why it didn't work, and what made you change course.",
+          },
+          {
+            title: "Pressure, deadlines and priorities",
+            testing: "Can you deliver when time is short and everything feels urgent?",
+            questions: [
+              "Tell me about a time you had a tight deadline.",
+              "Describe a time you had too much on your plate. How did you prioritize?",
+              "Tell me about a time you had to cut scope.",
+              "How do you handle stress?",
+            ],
+            tip: "Say the tradeoff out loud: what you dropped, why, and who you told.",
+          },
+          {
+            title: "Learning and growth",
+            testing: "How fast do you get up to speed on things you don't know?",
+            questions: [
+              "Tell me about a time you had to learn something quickly.",
+              "What's something you taught yourself recently?",
+              "Tell me about a time you were outside your comfort zone.",
+              "How do you keep up with new technology?",
+            ],
+            tip: "Name the actual steps. \"I read the docs, built a tiny version, then asked a senior engineer to review it\" beats \"I'm a fast learner\".",
+          },
+          {
+            title: "Motivation and fit",
+            testing: "Why this company and this role, and will you stay engaged?",
+            questions: [
+              "Tell me about yourself.",
+              "Why do you want to work here?",
+              "Why this role?",
+              "What are you most proud of?",
+              "Where do you see yourself in a few years?",
+            ],
+            tip: "Research the company properly, then connect one thing they actually build to one thing you've actually done.",
+          },
+        ],
+        storyBank: {
+          title: "Build your story bank",
+          intro:
+            "A story bank is a short list of your best experiences, written down once and reused everywhere. One good story can answer five different questions depending on which part you emphasize. Build it before recruiting season and add to it after every project.",
+          fields: [
+            { label: "Name", body: "A short title you'll remember under pressure, like \"the broken deploy\"." },
+            { label: "Situation and task", body: "Two sentences of context and what you owned." },
+            { label: "Actions", body: "Three to five bullets: what you did and the key decision." },
+            { label: "Result", body: "The outcome, with a number if you can: users, time saved, accuracy, placement." },
+            { label: "Lesson", body: "One line on what it taught you or what you'd do differently." },
+            { label: "Fits", body: "Which question types it can answer: conflict, failure, leadership, and so on." },
+          ],
+          storiesLabel: "Stories to have ready (aim for 6 to 8)",
+          stories: [
+            "A project you're proud of and can go deep on technically",
+            "A time you disagreed with someone and worked it out",
+            "A real failure or mistake, and what you changed after",
+            "A time you led or started something without being asked",
+            "A time you learned something new fast",
+            "A tight deadline where you had to prioritize or cut scope",
+            "A time you helped a teammate or someone else succeed",
+            "A time you dealt with ambiguity or unclear requirements",
+          ],
+          coverage:
+            "Then make a quick grid: stories down the side, the eight question types across the top. Every column needs at least two stories, so you never tell the same one twice in an interview loop. Interviewing at Amazon? Build the same grid against their Leadership Principles, since every question maps to one.",
+          template: {
+            title: "Story bank template",
+            body: [
+              "STORY: [short name]",
+              "FITS: [conflict / failure / leadership / ambiguity / ...]",
+              "",
+              "Situation: [team, project, stakes in 1-2 sentences]",
+              "Task: [what you specifically owned]",
+              "Actions:",
+              "  - [what you did first]",
+              "  - [the decision you made, and the option you didn't pick]",
+              "  - [what you did next]",
+              "Result: [outcome, with a number]",
+              "Lesson: [one line]",
+            ],
+          },
+          example: {
+            title: "Example, filled in",
+            body: [
+              "STORY: The hackathon pivot",
+              "FITS: ambiguity, pressure, leadership, teamwork",
+              "",
+              "Situation: 24-hour hackathon, team of four. Twelve hours in, the API our whole idea depended on started rate-limiting us.",
+              "Task: I owned the backend, so finding a way forward was on me.",
+              "Actions:",
+              "  - Called a 10-minute huddle instead of everyone debugging alone",
+              "  - Laid out two options: cache aggressively, or switch to an open dataset",
+              "  - Prototyped the cache in 45 minutes to test it before committing",
+              "  - Moved frontend work around so nobody sat idle while I rebuilt",
+              "Result: Shipped a working demo on time and placed top 5 of 40 teams.",
+              "Lesson: I check rate limits before picking an API now, not after.",
+            ],
+          },
+        },
+        mistakes: {
+          title: "Mistakes that sink good stories",
+          items: [
+            "Saying \"we\" the whole time. They're hiring you, so say what you did.",
+            "Rambling through context. If the setup takes more than 30 seconds, cut it.",
+            "No result. Every story needs an ending, even if it's \"it failed, and here's what I learned\".",
+            "Fake weaknesses and fake failures. Interviewers hear \"I'm a perfectionist\" every day.",
+            "Badmouthing a teammate, manager or school.",
+            "Memorizing a script. Know your bullets, not your sentences, so it sounds like you.",
+          ],
+        },
+        askThem: {
+          title: "Questions to ask them at the end",
+          items: [
+            "What does a great first 90 days look like for someone in this role?",
+            "What's the team working on right now that you're most excited about?",
+            "How does the team give feedback, and how often?",
+            "What separates interns who get return offers from those who don't?",
+            "What's the hardest part of working here?",
+          ],
+        },
+      },
+    },
+    {
+      slug: "top-ai-research-papers",
+      icon: "paper",
+      title: "12 AI research papers worth reading",
+      eyebrow: "The papers behind the tools everyone uses now",
+      noun: "reading list",
+      blurb:
+        "From ResNet and the transformer to RAG, LoRA and diffusion: the papers that explain how today's AI actually works, each with a one-line summary of why it matters.",
+      format: "12 papers",
+      links: [
+        {
+          label: "Attention Is All You Need (2017)",
+          note: "Introduced the transformer, the architecture behind GPT, Claude and Gemini. If you read one paper, read this one.",
+          urlEnv: "PAPER_ATTENTION",
+        },
+        {
+          label: "Deep Residual Learning, aka ResNet (2015)",
+          note: "Skip connections let networks go hundreds of layers deep. The trick lives inside almost every modern model, transformers included.",
+          urlEnv: "PAPER_RESNET",
+        },
+        {
+          label: "Language Models are Few-Shot Learners, aka GPT-3 (2020)",
+          note: "Showed that a big enough model can pick up new tasks from a few examples in the prompt, no retraining needed.",
+          urlEnv: "PAPER_GPT3",
+        },
+        {
+          label: "Scaling Laws for Neural Language Models (2020)",
+          note: "Why labs kept making models bigger: performance improves predictably with more compute, data and parameters.",
+          urlEnv: "PAPER_SCALING_LAWS",
+        },
+        {
+          label: "Training Compute-Optimal LLMs, aka Chinchilla (2022)",
+          note: "The correction: most models were undertrained, and for the same budget more data beats more parameters.",
+          urlEnv: "PAPER_CHINCHILLA",
+        },
+        {
+          label: "Training language models to follow instructions, aka InstructGPT (2022)",
+          note: "How RLHF turned a raw text predictor into an assistant that follows instructions. The recipe behind ChatGPT.",
+          urlEnv: "PAPER_INSTRUCTGPT",
+        },
+        {
+          label: "Constitutional AI (2022)",
+          note: "Anthropic's method for training a helpful, harmless model using a written set of principles and AI feedback.",
+          urlEnv: "PAPER_CONSTITUTIONAL_AI",
+        },
+        {
+          label: "Chain-of-Thought Prompting (2022)",
+          note: "Asking a model to reason step by step makes it far better at math and logic. The seed of today's reasoning models.",
+          urlEnv: "PAPER_CHAIN_OF_THOUGHT",
+        },
+        {
+          label: "ReAct: Reasoning and Acting (2022)",
+          note: "Models that alternate between thinking and using tools. The basic loop behind most AI agents.",
+          urlEnv: "PAPER_REACT",
+        },
+        {
+          label: "Retrieval-Augmented Generation, aka RAG (2020)",
+          note: "Give a model a search step over your own documents so it answers from facts instead of memory.",
+          urlEnv: "PAPER_RAG",
+        },
+        {
+          label: "LoRA: Low-Rank Adaptation (2021)",
+          note: "Fine-tune a huge model by training a tiny set of extra weights. The reason you can customize models on one GPU.",
+          urlEnv: "PAPER_LORA",
+        },
+        {
+          label: "Denoising Diffusion Probabilistic Models (2020)",
+          note: "The paper that made diffusion work, the approach behind most image generators.",
+          urlEnv: "PAPER_DDPM",
+        },
+      ],
+    },
+    {
+      slug: "top-ml-projects",
+      icon: "code",
+      title: "Top open-source ML projects",
+      eyebrow: "The repos I'd study to see how AI is really built",
+      noun: "list",
+      blurb:
+        "Ten open-source projects to read, run and learn from, from Karpathy's tiny teaching repos to the engines that serve real models in production.",
+      format: "10 repos",
+      links: [
+        {
+          label: "micrograd (Karpathy)",
+          note: "A tiny autograd engine in about 100 lines. The clearest way to understand backpropagation.",
+          urlEnv: "REPO_MICROGRAD",
+        },
+        {
+          label: "nanoGPT (Karpathy)",
+          note: "The simplest codebase for training a GPT. Read it, then train a small one yourself.",
+          urlEnv: "REPO_NANOGPT",
+        },
+        {
+          label: "nanochat (Karpathy)",
+          note: "\"The best ChatGPT that $100 can buy\": the full pipeline from tokenizer to training to a chat UI, in one small repo.",
+          urlEnv: "REPO_NANOCHAT",
+        },
+        {
+          label: "Annotated deep learning paper implementations (labml.ai)",
+          note: "60+ famous papers implemented in PyTorch with side-by-side notes. Pairs perfectly with the research papers list.",
+          urlEnv: "REPO_ANNOTATED_PAPERS",
+        },
+        {
+          label: "Hugging Face Transformers",
+          note: "The standard library for using and fine-tuning pretrained models. You'll touch it in almost every ML project.",
+          urlEnv: "REPO_TRANSFORMERS",
+        },
+        {
+          label: "llama.cpp",
+          note: "LLM inference in plain C/C++ that runs on a laptop. Great for learning how inference and quantization work.",
+          urlEnv: "REPO_LLAMA_CPP",
+        },
+        {
+          label: "vLLM",
+          note: "A high-throughput engine for serving LLMs. Study it to see how production systems handle many users at once.",
+          urlEnv: "REPO_VLLM",
+        },
+        {
+          label: "Whisper (OpenAI)",
+          note: "Open speech recognition that's easy to build on. Perfect for transcription and voice projects.",
+          urlEnv: "REPO_WHISPER",
+        },
+        {
+          label: "Ultralytics YOLO",
+          note: "Real-time object detection you can train on your own images in an afternoon.",
+          urlEnv: "REPO_ULTRALYTICS",
+        },
+        {
+          label: "Segment Anything (Meta)",
+          note: "Cut out any object in an image from a click or a box. A great base for computer vision projects.",
+          urlEnv: "REPO_SEGMENT_ANYTHING",
+        },
+      ],
+    },
+    {
+      slug: "free-ai-courses",
+      icon: "cap",
+      title: "Free AI courses from top universities",
+      eyebrow: "Stanford, MIT and the best free lectures online",
+      noun: "course list",
+      blurb:
+        "Seven free courses that go deeper than tutorials: Stanford's ML, vision and NLP classes, MIT's deep learning bootcamp, and Karpathy's Zero to Hero.",
+      format: "7 courses",
+      links: [
+        {
+          label: "Neural Networks: Zero to Hero (Karpathy)",
+          note: "Build neural nets from scratch in code, ending with your own GPT. The best hands-on series out there.",
+          urlEnv: "COURSE_ZERO_TO_HERO",
+        },
+        {
+          label: "3Blue1Brown, Neural Networks",
+          note: "Visual intuition for how networks learn, backprop and transformers. Watch this before anything math-heavy.",
+          urlEnv: "COURSE_3B1B_NEURAL_NETWORKS",
+        },
+        {
+          label: "Stanford CS229, Machine Learning",
+          note: "The classic ML course. Heavier on math, and worth it if you want to really understand the models.",
+          urlEnv: "COURSE_CS229",
+        },
+        {
+          label: "Stanford CS231n, Deep Learning for Computer Vision",
+          note: "CNNs, training tricks and vision models, with some of the best assignments in any course.",
+          urlEnv: "COURSE_CS231N",
+        },
+        {
+          label: "Stanford CS224N, NLP with Deep Learning",
+          note: "From word vectors to transformers and LLMs. The go-to course for language models.",
+          urlEnv: "COURSE_CS224N",
+        },
+        {
+          label: "MIT 6.S191, Introduction to Deep Learning",
+          note: "A fast, modern bootcamp with lectures and labs, refreshed every year.",
+          urlEnv: "COURSE_MIT_6S191",
+        },
+        {
+          label: "Hugging Face LLM Course",
+          note: "Practical and free: use, fine-tune and share models with the Hugging Face ecosystem.",
+          urlEnv: "COURSE_HF_LLM",
+        },
+      ],
+    },
+    {
+      slug: "datasets-for-projects",
+      icon: "database",
+      title: "Where to find datasets for projects",
+      eyebrow: "The first places I look when a project needs data",
+      noun: "list",
+      blurb:
+        "Seven places to find real data for your next project, from Kaggle and Hugging Face to government and economic data with free APIs.",
+      format: "7 sources",
+      links: [
+        {
+          label: "Kaggle Datasets",
+          note: "A huge library of datasets, each with notebooks showing how others used it. The best place to start.",
+          urlEnv: "DATA_KAGGLE",
+        },
+        {
+          label: "Hugging Face Datasets",
+          note: "Text, image and audio datasets you can load in one line. The go-to for ML and LLM projects.",
+          urlEnv: "DATA_HUGGING_FACE",
+        },
+        {
+          label: "UCI Machine Learning Repository",
+          note: "Classic, clean datasets that are perfect for your first models.",
+          urlEnv: "DATA_UCI",
+        },
+        {
+          label: "Google Dataset Search",
+          note: "A search engine just for datasets, across the whole web.",
+          urlEnv: "DATA_GOOGLE_SEARCH",
+        },
+        {
+          label: "Data.gov",
+          note: "US government open data: transportation, health, climate, education and more.",
+          urlEnv: "DATA_GOV",
+        },
+        {
+          label: "FRED (St. Louis Fed)",
+          note: "Economic data like inflation, interest rates and unemployment, with a free API. Great for econ projects.",
+          urlEnv: "DATA_FRED",
+        },
+        {
+          label: "Awesome Public Datasets",
+          note: "A big curated list of public datasets, organized by topic.",
+          urlEnv: "DATA_AWESOME_PUBLIC",
+        },
+      ],
+    },
     {
       slug: "favorite-job-boards",
       icon: "checklist",
@@ -998,10 +1445,42 @@ export const resources = {
   ],
 } as const;
 
+// The project inspo board at /projects. Its cards are built from the project
+// lists in `resources` above, so there is nothing to keep in sync here.
+export const inspo = {
+  eyebrow: "Project inspo board",
+  headline: "Find your next project",
+  subhead:
+    "Every project idea I've written up, on one board. Filter by what you study, search by the tech you want to learn, and save the ones you like.",
+  searchPlaceholder: "Search by name or tech, like Python or Next.js",
+  allLabel: "All",
+  savedLabel: "Saved",
+  saveLabel: "Save",
+  savedState: "Saved",
+  countLabel: "{count} ideas",
+  emptySearch: "No projects match that. Try another tech or clear the filter.",
+  emptySaved: "Nothing saved yet. Tap Save on any card to pin it here.",
+  lockedHint: "Unlock to see the pitch",
+  openHint: "See the plan",
+  stackLabel: "Tech stack",
+  buildLabel: "What to build",
+  bonusLabel: "Bonus",
+  sourceLabel: "From",
+  closeLabel: "Close",
+  resourcesBanner: {
+    heading: "Project inspo board",
+    body: "Every project idea in one place. Filter by major, search by tech, save your favorites.",
+    cta: "Browse the board →",
+  },
+};
+
 export const footer = {
   wordmark: "digest.md",
   // Resources is deliberately not in the top nav — a fourth item overflows the
   // header on a narrow phone. Beacons links straight to /resources anyway.
-  links: [{ href: "/resources", label: "Resources" }],
+  links: [
+    { href: "/resources", label: "Resources" },
+    { href: "/projects", label: "Project ideas" },
+  ],
   copyright: "© 2026 digest.md. All rights reserved.",
 };

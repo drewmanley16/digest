@@ -1,15 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-export function Eyebrow({ children }: { children: ReactNode }) {
-  return (
-    <p className="chip inline-flex items-center gap-2 px-3 py-1 font-mono text-xs tracking-wide text-muted">
-      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
-      {children}
-    </p>
-  );
-}
-
 export function Label({ children }: { children: ReactNode }) {
   return (
     <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">

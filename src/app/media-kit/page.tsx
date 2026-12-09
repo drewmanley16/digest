@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { BrandRow } from "@/components/BrandRow";
 import { OfferingIcon } from "@/components/Icons";
 import { PlatformStats } from "@/components/PlatformStats";
-import { Button, Eyebrow, Hero, Label, Section } from "@/components/ui";
+import { Button, Hero, Label, Section } from "@/components/ui";
 import { mediaKit, partnerships } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -27,7 +27,6 @@ export default function MediaKitPage() {
   return (
     <main className="fade-in flex-1">
       <Hero>
-        <Eyebrow>{mediaKit.eyebrow}</Eyebrow>
 
         <h1 className="headline font-sans text-4xl font-semibold sm:text-6xl">
           {mediaKit.headline}
