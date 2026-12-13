@@ -29,9 +29,11 @@ export default async function NewsletterPage() {
 
         <div id="subscribe" className="mt-10 scroll-mt-24">
           <SubscribeForm source="newsletter_page" className="max-w-[30rem]" />
-          <p className="mt-4 font-sans text-sm text-muted">
-            {newsletter.subscriberCount}
-          </p>
+          {newsletter.subscriberCount && (
+            <p className="mt-4 font-sans text-sm text-muted">
+              {newsletter.subscriberCount}
+            </p>
+          )}
 
           <LatestIssue post={post} className="mt-10 max-w-[34rem]" />
         </div>

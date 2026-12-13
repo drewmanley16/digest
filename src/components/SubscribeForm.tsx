@@ -27,7 +27,6 @@ export function SubscribeForm({
       >
         {newsletter.form.button}
       </a>
-      <p className="mt-3 font-sans text-xs text-muted">{newsletter.form.note}</p>
     </div>
   );
 }

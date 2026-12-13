@@ -42,7 +42,7 @@ export const home = {
   byline: "CS student & content creator",
   subhead:
     "I make short videos about AI tools, side projects and landing tech internships. Everything I share lives here: free guides, project ideas, and my Substack.",
-  heroCta: "Browse free resources →",
+  heroCta: "Browse free resources",
   heroCtaHref: "/resources",
   heroSecondary: "Read my Substack",
   explore: {
@@ -75,7 +75,7 @@ export const home = {
   letterCta: {
     heading: "Sound useful?",
     body: "One email a week, about four minutes to read. Free, and you can leave whenever.",
-    button: "Join the newsletter →",
+    button: "Join the newsletter",
   },
 };
 
@@ -87,19 +87,19 @@ export const substack = {
 export const newsletter = {
   headline: "Drew's Substack",
   subhead: "Free resources for students in tech, plus a weekly email on what's worth knowing in AI.",
-  byline: "Drew · CS @ University of Oregon · SWE at PayPal",
+  byline: "CS student & content creator",
   // Count-free on purpose. Add a number here once it flatters you (~500+);
   // below that, a real number reads worse than no number.
-  subscriberCount: "Free, one email a week, unsubscribe anytime.",
+  subscriberCount: "",
   // Pulled from the Substack RSS feed; see lib/substack.server.ts.
   latestIssueLabel: "Latest issue",
-  latestIssueCta: "Read it →",
+  latestIssueCta: "Read it",
   // A button to the Substack subscribe page; see components/SubscribeForm.tsx.
   form: {
-    button: "Join free on Substack →",
+    button: "Join free on Substack",
     note: "Opens Substack in a new tab. Just your email.",
   },
-  whyLabel: "// why this exists",
+  whyLabel: "Why this exists",
   // TODO: replace with real copy
   whyParagraphs: [
     "Most AI newsletters are either link dumps or hype. I wanted something in between: what happened this week, what's actually worth trying, and what I think about it.",
@@ -146,7 +146,7 @@ export const partnerships = {
       { icon: "instagram", label: "Instagram", value: "7,753" },
       { icon: "linkedin", label: "LinkedIn", value: "3,399" },
     ],
-    ctaLabel: "View media kit →",
+    ctaLabel: "View media kit",
     aboutLabel: "About me",
     about:
       "I'm Drew, a CS student at the University of Oregon and a software engineer at PayPal. I make short-form video about AI tools and write Drew's Substack, a weekly newsletter for people who build with this stuff rather than just read about it.",
@@ -444,12 +444,12 @@ export const mediaKit = {
  * content (a client import ships the whole object to the browser).
  */
 export const resourceGate = {
-  label: "// free on substack",
+  label: "Free on Substack",
   heading: "Get it free on my Substack",
   // {noun} is filled from each item's `noun` field.
   support:
     "The full {noun} lives on my Substack. Subscribe free with just your email and it opens right there. You'll also get my weekly email on what's worth knowing in AI. Unsubscribe anytime.",
-  button: "Get the {noun} →",
+  button: "Get the {noun}",
   newTabNote: "Opens Substack in a new tab.",
 };
 
@@ -467,7 +467,7 @@ export const resources = {
   preview: {
     label: "// preview",
     heading: "What's inside",
-    button: "Read the full {noun} on Substack →",
+    button: "Read the full {noun} on Substack",
     note: "Free. Opens Substack in a new tab.",
   },
   backLabel: "← All resources",
@@ -1470,7 +1470,7 @@ export const inspo = {
   resourcesBanner: {
     heading: "Project inspo board",
     body: "Every project idea in one place. Filter by major, search by tech, save your favorites.",
-    cta: "Browse the board →",
+    cta: "Browse the board",
   },
 };
 

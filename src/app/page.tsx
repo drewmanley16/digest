@@ -70,7 +70,7 @@ export default async function HomePage() {
                     href={card.href}
                     className="glass block h-full px-6 py-6 transition-all hover:-translate-y-0.5"
                   >
-                    <h3 className="font-sans text-lg font-semibold text-fg">{card.title} →</h3>
+                    <h3 className="font-sans text-lg font-semibold text-fg">{card.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted">{card.body}</p>
                   </Link>
                 </li>
@@ -82,12 +82,9 @@ export default async function HomePage() {
             id="subscribe"
             className="glass mt-14 flex w-full scroll-mt-28 flex-col items-center px-5 py-10 sm:px-10 sm:py-12"
           >
-            <h2 className="font-sans text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
+            <h2 className="mb-8 font-sans text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
               {home.subscribeHeading}
             </h2>
-            <p className="mt-3 mb-8 text-sm text-muted">
-              {home.subscribeSupport}
-            </p>
 
             <SubscribeForm
               source="home_hero"

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Hero, Label, Section } from "@/components/ui";
+import { Hero, Section } from "@/components/ui";
 import { findResource, type Resource } from "@/lib/resources.server";
 import { resources, substack } from "@/lib/site";
 
@@ -94,9 +94,7 @@ export default async function ResourcePage({
 
       <Section>
         <div className="glass p-6 sm:p-8">
-          <Label>{resources.preview.label}</Label>
-
-          <h2 className="mt-4 font-sans text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
+          <h2 className="font-sans text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
             {resources.preview.heading}
           </h2>
 
@@ -111,9 +109,7 @@ export default async function ResourcePage({
                   key={item}
                   className="flex gap-3 font-sans text-sm leading-relaxed text-fg"
                 >
-                  <span aria-hidden="true" className="text-muted">
-                    →
-                  </span>
+                  <span aria-hidden="true" className="mt-[0.6em] h-1 w-1 shrink-0 rounded-full bg-muted" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -128,9 +124,6 @@ export default async function ResourcePage({
           >
             {resources.preview.button.replace("{noun}", resource.noun)}
           </a>
-          <p className="mt-3 font-sans text-xs text-muted">
-            {resources.preview.note}
-          </p>
         </div>
 
         <div className="mt-10">

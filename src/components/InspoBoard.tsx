@@ -319,7 +319,7 @@ export function InspoBoard({ items }: { items: InspoItem[] }) {
 
                       <p className="mt-4 flex items-center gap-1.5 font-sans text-xs text-muted transition-colors group-hover:text-fg">
                         {item.details ? null : <LockGlyph />}
-                        {item.details ? inspo.openHint : inspo.lockedHint} →
+                        {item.details ? inspo.openHint : inspo.lockedHint}
                       </p>
                     </div>
                   </button>

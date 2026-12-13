@@ -19,7 +19,6 @@ export function ResourceGate({ slug, noun }: { slug: string; noun: string }) {
       >
         {resourceGate.button.replace("{noun}", noun)}
       </a>
-      <p className="mt-3 font-sans text-xs text-muted">{resourceGate.newTabNote}</p>
     </div>
   );
 }
