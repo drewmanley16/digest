@@ -1,17 +1,9 @@
-"use client";
-
-import { useActionState } from "react";
-import {
-  joinNewsletter,
-  type SubscribeState,
-} from "@/app/subscribe-actions";
-import { newsletter } from "@/lib/site";
-
-const initialState: SubscribeState = { status: "idle" };
+import { newsletter, substack } from "@/lib/site";
 
 /**
- * `source` lands in beehiiv as utm_content, so you can tell which form on the
- * site is actually converting.
+ * Sends people to the Substack subscribe page. `source` rides along as
+ * utm_content, which Substack's stats break out, so you can still tell which
+ * spot on the site is converting.
  */
 export function SubscribeForm({
   source,
@@ -22,73 +14,20 @@ export function SubscribeForm({
   className?: string;
   align?: "left" | "center";
 }) {
-  const [state, formAction, pending] = useActionState(
-    joinNewsletter.bind(null, source),
-    initialState,
-  );
-
-  const alignment = align === "center" ? "items-center text-center" : "";
-
-  if (state.status === "done") {
-    return (
-      <div
-        className={`glass flex flex-col p-6 ${alignment} ${className}`}
-      >
-        <p className="font-sans text-lg font-semibold tracking-tight text-fg">{newsletter.form.doneTitle}</p>
-        <p className="mt-2 max-w-[42ch] text-sm leading-relaxed text-muted">
-          {newsletter.form.doneBody}
-        </p>
-      </div>
-    );
-  }
+  const href = `${substack.url}/subscribe?utm_source=digest.md&utm_medium=site&utm_content=${source}`;
+  const alignment = align === "center" ? "items-center text-center" : "items-start";
 
   return (
-    <form action={formAction} className={`w-full ${className}`}>
-      <label htmlFor={`email-${source}`} className="sr-only">
-        Email address
-      </label>
-
-      <div className="flex flex-col gap-3 sm:flex-row">
-        <input
-          id={`email-${source}`}
-          name="email"
-          type="email"
-          required
-          autoComplete="email"
-          placeholder={newsletter.form.placeholder}
-          aria-describedby={state.error ? `error-${source}` : undefined}
-          className="field h-12 w-full px-5 font-sans text-sm text-fg placeholder:text-muted"
-        />
-
-        <button
-          type="submit"
-          disabled={pending}
-          className="h-12 shrink-0 rounded-full btn-primary px-6 font-sans text-sm font-medium disabled:opacity-60"
-        >
-          {pending ? newsletter.form.pendingButton : newsletter.form.button}
-        </button>
-      </div>
-
-      {/* Honeypot: off-screen rather than display:none, which some bots skip. */}
-      <div aria-hidden="true" className="absolute left-[-9999px]">
-        <label htmlFor={`company-${source}`}>Company</label>
-        <input
-          id={`company-${source}`}
-          name="company"
-          type="text"
-          tabIndex={-1}
-        />
-      </div>
-
-      {state.error && (
-        <p
-          id={`error-${source}`}
-          aria-live="polite"
-          className="mt-3 font-sans text-xs text-accent"
-        >
-          {state.error}
-        </p>
-      )}
-    </form>
+    <div className={`flex w-full flex-col ${alignment} ${className}`}>
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener"
+        className="inline-flex h-12 items-center rounded-full btn-primary px-6 font-sans text-sm font-medium"
+      >
+        {newsletter.form.button}
+      </a>
+      <p className="mt-3 font-sans text-xs text-muted">{newsletter.form.note}</p>
+    </div>
   );
 }

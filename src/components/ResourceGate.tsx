@@ -1,62 +1,25 @@
-"use client";
+import { resourceGate, substack } from "@/lib/site";
 
-import { useActionState } from "react";
-import { unlock, type UnlockState } from "@/app/resources/[slug]/actions";
-import { resourceGate } from "@/lib/site";
-
-const initialState: UnlockState = {};
-
+/**
+ * The wall now lives on Substack. Each resource has a post at /p/<slug> with
+ * a freewall: readers subscribe free there and the rest opens, so every email
+ * lands straight on the Substack list. (Substack has no signup API and blocks
+ * server-side signups, which is why this is a link and not a form.)
+ */
 export function ResourceGate({ slug, noun }: { slug: string; noun: string }) {
-  const unlockResource = unlock.bind(null, slug);
-  const [state, formAction, pending] = useActionState(
-    unlockResource,
-    initialState,
-  );
+  const href = `${substack.url}/p/${slug}?utm_source=digest.md&utm_medium=resource_gate&utm_content=${slug}`;
 
   return (
-    <form action={formAction} className="mt-8 max-w-md">
-      <label htmlFor="email" className="sr-only">
-        Email address
-      </label>
-
-      <div className="flex flex-col gap-3 sm:flex-row">
-        <input
-          id="email"
-          name="email"
-          type="email"
-          required
-          autoComplete="email"
-          placeholder={resourceGate.placeholder}
-          aria-describedby={state.error ? "unlock-error" : undefined}
-          className="field h-12 w-full px-5 font-sans text-sm text-fg placeholder:text-muted"
-        />
-
-        <button
-          type="submit"
-          disabled={pending}
-          className="h-12 shrink-0 rounded-full btn-primary px-6 font-sans text-sm font-medium disabled:opacity-60"
-        >
-          {pending
-            ? resourceGate.pendingButton
-            : resourceGate.button.replace("{noun}", noun)}
-        </button>
-      </div>
-
-      {/* Honeypot. Off-screen rather than display:none, which some bots skip. */}
-      <div aria-hidden="true" className="absolute left-[-9999px]">
-        <label htmlFor="company">Company</label>
-        <input id="company" name="company" type="text" tabIndex={-1} />
-      </div>
-
-      {state.error && (
-        <p
-          id="unlock-error"
-          aria-live="polite"
-          className="mt-3 font-sans text-xs text-accent"
-        >
-          {state.error}
-        </p>
-      )}
-    </form>
+    <div className="mt-8 max-w-md">
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener"
+        className="inline-flex h-12 items-center rounded-full btn-primary px-6 font-sans text-sm font-medium"
+      >
+        {resourceGate.button.replace("{noun}", noun)}
+      </a>
+      <p className="mt-3 font-sans text-xs text-muted">{resourceGate.newTabNote}</p>
+    </div>
   );
 }

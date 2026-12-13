@@ -6,9 +6,9 @@
 // No "Home" entry: the avatar + wordmark on the left already goes home, and a
 // fourth item overflows the header at 375px.
 export const nav = [
-  { href: "/newsletter", label: "Newsletter" },
-  { href: "/partnerships", label: "Partnerships" },
   { href: "/resources", label: "Resources" },
+  { href: "/newsletter", label: "Substack" },
+  { href: "/partnerships", label: "Work with me" },
 ] as const;
 
 // `icon` maps to a glyph in components/SocialIcons.tsx.
@@ -37,16 +37,27 @@ export const profile = {
 };
 
 export const home = {
-  // The newsletter, framed as yours — not a standalone product.
-  headline: "digest.md by Drew",
-  byline: "CS @ University of Oregon · SWE at PayPal",
+  // Drew's personal site. The Substack is one part of it (Drew, Dec 11).
+  headline: "Hey, I'm Drew",
+  byline: "CS student & content creator",
   subhead:
-    "Keep up with AI without reading twenty newsletters. What happened this week, the tools worth trying, and what I actually think.",
-  heroCta: "Join the newsletter →",
-  subscribeHeading: "Join the newsletter",
+    "I make short videos about AI tools, side projects and landing tech internships. Everything I share lives here: free guides, project ideas, and my Substack.",
+  heroCta: "Browse free resources →",
+  heroCtaHref: "/resources",
+  heroSecondary: "Read my Substack",
+  explore: {
+    heading: "What's here",
+    cards: [
+      { href: "/resources", title: "Free resources", body: "Interview prep, internship lists, OA practice, ML guides. Everything from my reels." },
+      { href: "/newsletter", title: "My Substack", body: "A weekly email on what's worth knowing in AI, plus every new guide when it drops." },
+      { href: "/projects", title: "Project ideas", body: "Projects worth building for your resume, sorted by major and by vibe." },
+      { href: "/partnerships", title: "Work with me", body: "Brand partnerships and sponsored features." },
+    ],
+  },
+  subscribeHeading: "Get my Substack",
   subscribeSupport: "Free, one email a week, unsubscribe anytime.",
   letter: {
-    heading: "A note to the reader",
+    heading: "Why I do this",
     to: "YOU",
     from: "DREW <DREWMANLEY16@GMAIL.COM>",
     re: "WHY I WRITE THIS",
@@ -68,26 +79,25 @@ export const home = {
   },
 };
 
+// Where the newsletter and the resource walls live now.
+export const substack = {
+  url: "https://drewisliving.substack.com",
+};
+
 export const newsletter = {
-  headline: "digest.md",
-  subhead: "Weekly AI news, new tools, and what I think about them.",
+  headline: "Drew's Substack",
+  subhead: "Free resources for students in tech, plus a weekly email on what's worth knowing in AI.",
   byline: "Drew · CS @ University of Oregon · SWE at PayPal",
   // Count-free on purpose. Add a number here once it flatters you (~500+);
   // below that, a real number reads worse than no number.
   subscriberCount: "Free, one email a week, unsubscribe anytime.",
-  // Pulled live from beehiiv; see lib/beehiiv.server.ts.
+  // Pulled from the Substack RSS feed; see lib/substack.server.ts.
   latestIssueLabel: "Latest issue",
   latestIssueCta: "Read it →",
-  // Our own form now; the beehiiv iframe is gone.
+  // A button to the Substack subscribe page; see components/SubscribeForm.tsx.
   form: {
-    placeholder: "you@example.com",
-    button: "Join free",
-    pendingButton: "Joining...",
-    error: "That didn't go through. Try again in a moment.",
-    invalidEmail: "Enter a valid email address.",
-    doneTitle: "You're in.",
-    doneBody:
-      "Check your inbox for a hello from me. The next issue lands this week.",
+    button: "Join free on Substack →",
+    note: "Opens Substack in a new tab. Just your email.",
   },
   whyLabel: "// why this exists",
   // TODO: replace with real copy
@@ -139,7 +149,7 @@ export const partnerships = {
     ctaLabel: "View media kit →",
     aboutLabel: "About me",
     about:
-      "I'm Drew, a CS student at the University of Oregon and a software engineer at PayPal. I make short-form video about AI tools and write digest.md, a weekly newsletter for people who build with this stuff rather than just read about it.",
+      "I'm Drew, a CS student at the University of Oregon and a software engineer at PayPal. I make short-form video about AI tools and write Drew's Substack, a weekly newsletter for people who build with this stuff rather than just read about it.",
   },
 
   // Drop logo files in public/brands/ and point `logo` at them.
@@ -291,7 +301,7 @@ export const partnerships = {
     {
       icon: "mail",
       title: "Newsletter feature",
-      body: "A dedicated feature in digest.md, sent weekly to a tech-savvy audience with high open rates.",
+      body: "A dedicated feature in Drew's Substack, sent weekly to a tech-savvy audience with high open rates.",
     },
     {
       icon: "file",
@@ -434,41 +444,31 @@ export const mediaKit = {
  * content (a client import ships the whole object to the browser).
  */
 export const resourceGate = {
-  label: "// locked",
-  heading: "Enter your email to unlock it",
+  label: "// free on substack",
+  heading: "Get it free on my Substack",
   // {noun} is filled from each item's `noun` field.
   support:
-    "Type your email below and the {noun} opens. You'll also get digest.md, my weekly email on AI news and tools. Free, one a week, unsubscribe anytime.",
-  placeholder: "you@example.com",
-  button: "Unlock the {noun} →",
-  pendingButton: "Unlocking...",
-  error: "That didn't go through. Try again in a moment.",
-  invalidEmail: "Enter a valid email address.",
+    "The full {noun} lives on my Substack. Subscribe free with just your email and it opens right there. You'll also get my weekly email on what's worth knowing in AI. Unsubscribe anytime.",
+  button: "Get the {noun} →",
+  newTabNote: "Opens Substack in a new tab.",
 };
 
 /**
- * Email-gated resources. The real file link never lives here. Each item names
- * a key (`urlEnv`) that lib/resources.server.ts resolves: first from the env
- * var of that name, then from the public links in lib/resource-urls.server.ts.
- * Private files (Google Docs) belong in env vars; public pages (papers, repos)
- * can go in resource-urls.server.ts so no Vercel setup is needed.
- * Never import `resources` from a client component: use `resourceGate`.
+ * The resources. Each /resources/<slug> page is an open preview built from
+ * this data; the full version is the Substack post at /p/<slug> (same slug).
+ * `urlEnv` on links is legacy from the old email gate and no longer read.
  */
 export const resources = {
   headline: "Resources",
   subhead:
-    "Everything I've put together, free. Enter your email once and every one of them unlocks.",
+    "Everything I've put together, free. Preview any of them here, then read the full version on my Substack.",
   indexLabel: "Available now",
-  gate: resourceGate,
-  unlocked: {
-    label: "// unlocked",
-    heading: "You're in",
-    note: "Click below to open it. It stays unlocked on this device, so you can come back anytime.",
-    // Used when an item bundles several links instead of one.
-    multiNote:
-      "All of it is yours. Everything stays unlocked on this device, so you can come back anytime.",
-    button: "Open the {noun} →",
-    newTabNote: "Opens in a new tab.",
+  // The preview card on each /resources/<slug> page.
+  preview: {
+    label: "// preview",
+    heading: "What's inside",
+    button: "Read the full {noun} on Substack →",
+    note: "Free. Opens Substack in a new tab.",
   },
   backLabel: "← All resources",
   // Every item carries a `links` array. One link renders as a single button;
@@ -1475,12 +1475,12 @@ export const inspo = {
 };
 
 export const footer = {
-  wordmark: "digest.md",
+  wordmark: "Drew Manley",
   // Resources is deliberately not in the top nav — a fourth item overflows the
   // header on a narrow phone. Beacons links straight to /resources anyway.
   links: [
     { href: "/resources", label: "Resources" },
     { href: "/projects", label: "Project ideas" },
   ],
-  copyright: "© 2026 digest.md. All rights reserved.",
+  copyright: "© 2026 Drew Manley. All rights reserved.",
 };

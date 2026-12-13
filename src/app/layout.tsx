@@ -15,9 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "digest.md · weekly AI news, tools, and takes",
+  title: "Drew Manley · AI, projects and tech recruiting",
   description:
-    "A weekly newsletter on AI news, tools worth trying, and what I actually think. Written by Drew, CS student and software engineer at PayPal.",
+    "Drew Manley: CS student at the University of Oregon and software engineer at PayPal. Free AI tools, projects and recruiting resources, plus my Substack.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

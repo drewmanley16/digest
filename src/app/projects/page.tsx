@@ -1,19 +1,16 @@
 import type { Metadata } from "next";
-import { cookies } from "next/headers";
 import { InspoBoard } from "@/components/InspoBoard";
 import { inspoItems } from "@/lib/inspo.server";
-import { isUnlockToken, unlockCookieName } from "@/lib/resources.server";
 import { inspo } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "digest.md · project inspo board",
+  title: "Drew Manley · project inspo board",
   description: inspo.subhead,
 };
 
 export default async function ProjectsPage() {
-  // Same unlock as /resources: one email opens every pitch on the board.
-  const unlocked = isUnlockToken((await cookies()).get(unlockCookieName)?.value);
-  const items = inspoItems(unlocked);
+  // No email gate anymore: every pitch on the board is open.
+  const items = inspoItems(true);
 
   return (
     <main className="fade-in flex-1">

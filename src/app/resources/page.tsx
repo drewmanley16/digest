@@ -5,7 +5,7 @@ import { Hero, Label, Section } from "@/components/ui";
 import { inspo, resources } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "digest.md · resources",
+  title: "Drew Manley · resources",
   description: resources.subhead,
 };
 

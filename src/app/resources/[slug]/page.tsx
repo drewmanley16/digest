@@ -1,17 +1,9 @@
 import type { Metadata } from "next";
-import { cookies } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { GuideDoc } from "@/components/GuideDoc";
-import { ResourceGate } from "@/components/ResourceGate";
-import { Button, Hero, Label, Section } from "@/components/ui";
-import {
-  findResource,
-  isUnlockToken,
-  resourceLinks,
-  unlockCookieName,
-} from "@/lib/resources.server";
-import { resources } from "@/lib/site";
+import { Hero, Label, Section } from "@/components/ui";
+import { findResource, type Resource } from "@/lib/resources.server";
+import { resources, substack } from "@/lib/site";
 
 export function generateStaticParams() {
   return resources.items.map((item) => ({ slug: item.slug }));
@@ -26,9 +18,53 @@ export async function generateMetadata({
   if (!resource) return {};
 
   return {
-    title: `digest.md · ${resource.title}`,
+    title: `Drew Manley · ${resource.title}`,
     description: resource.blurb,
   };
+}
+
+/**
+ * The bullet list for the preview card. It mirrors the "keep reading for" list
+ * at the top of each Substack post, so the site and the post promise the same
+ * thing.
+ */
+function whatsInside(resource: Resource): string[] {
+  if ("guide" in resource) {
+    return [
+      `All ${resource.guide.categories.length} behavioral question types, with real example questions and what each one is testing`,
+      "The STAR method, weighted the way interviewers score it",
+      "A story bank template plus a filled-in example",
+      "The mistakes that sink good answers, and the questions to ask at the end",
+    ];
+  }
+  if ("projects" in resource) {
+    return resource.projects.items.map(
+      (project) => `${project.title}: what to build, the stack, and the interview bonus`,
+    );
+  }
+  if ("tracks" in resource) {
+    return resource.tracks.items.map(
+      (track) => `${track.projects.length} ${track.major} projects with the pitch and tech stack`,
+    );
+  }
+  if ("document" in resource) {
+    return [
+      "The copy-paste template",
+      `${resource.document.examples.length} real examples I've actually sent`,
+    ];
+  }
+  if (resource.links.length > 1) {
+    return resource.links.map((link) => `${link.label}: ${link.note}`);
+  }
+  return [];
+}
+
+function intro(resource: Resource): string | undefined {
+  if ("guide" in resource) return resource.guide.intro;
+  if ("tracks" in resource) return resource.tracks.intro;
+  if ("document" in resource) return resource.document.intro;
+  if ("projects" in resource) return resource.projects.intro;
+  return undefined;
 }
 
 export default async function ResourcePage({
@@ -39,19 +75,14 @@ export default async function ResourcePage({
 
   if (!resource) notFound();
 
-  // One unlock covers every resource — see lib/resources.server.ts.
-  const unlocked = isUnlockToken((await cookies()).get(unlockCookieName)?.value);
-  const links = resourceLinks(resource);
-  const document = "document" in resource ? resource.document : undefined;
-  const projects = "projects" in resource ? resource.projects : undefined;
-  const tracks = "tracks" in resource ? resource.tracks : undefined;
-  const guide = "guide" in resource ? resource.guide : undefined;
-  const bundled = links.length > 1;
+  // Every resource has a Substack post at /p/<slug>; the site is the preview.
+  const href = `${substack.url}/p/${resource.slug}?utm_source=digest.md&utm_medium=resource_page&utm_content=${resource.slug}`;
+  const items = whatsInside(resource);
+  const lead = intro(resource);
 
   return (
     <main className="fade-in flex-1">
       <Hero>
-
         <h1 className="headline font-sans text-4xl font-semibold sm:text-6xl">
           {resource.title}
         </h1>
@@ -62,228 +93,45 @@ export default async function ResourcePage({
       </Hero>
 
       <Section>
-        {unlocked && document ? (
-          <div className="glass p-6 ring-1 ring-accent/20 sm:p-8">
-            <Label>{resources.unlocked.label}</Label>
+        <div className="glass p-6 sm:p-8">
+          <Label>{resources.preview.label}</Label>
 
-            <h2 className="mt-4 font-sans text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
-              {resources.unlocked.heading}
-            </h2>
+          <h2 className="mt-4 font-sans text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
+            {resources.preview.heading}
+          </h2>
 
-            <p className="mt-4 max-w-[55ch] leading-relaxed text-muted">
-              {document.intro}
-            </p>
+          {lead && (
+            <p className="mt-4 max-w-[60ch] leading-relaxed text-muted">{lead}</p>
+          )}
 
-            <div className="mt-8 space-y-8">
-              <article>
-                <h3 className="font-mono text-sm text-fg">
-                  {document.template.title}
-                </h3>
-                <pre className="mt-4 overflow-x-auto whitespace-pre-wrap glass p-5 font-sans text-sm leading-relaxed text-muted">
-                  {document.template.body.join("\n")}
-                </pre>
-              </article>
-
-              {document.examples.map((example, index) => (
-                <article key={example.title}>
-                  <h3 className="font-mono text-sm text-fg">
-                    {String(index + 1).padStart(2, "0")} {example.title}
-                  </h3>
-                  <pre className="mt-4 overflow-x-auto whitespace-pre-wrap glass p-5 font-sans text-sm leading-relaxed text-muted">
-                    {example.body.join("\n")}
-                  </pre>
-                </article>
-              ))}
-            </div>
-          </div>
-        ) : unlocked && projects ? (
-          <div className="glass p-6 ring-1 ring-accent/20 sm:p-8">
-            <Label>{resources.unlocked.label}</Label>
-
-            <h2 className="mt-4 font-sans text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
-              {resources.unlocked.heading}
-            </h2>
-
-            <p className="mt-4 max-w-[55ch] leading-relaxed text-muted">
-              {projects.intro}
-            </p>
-
-            <div className="mt-8 space-y-6">
-              {projects.items.map((project, index) => (
-                <article key={project.title} className="glass p-5 sm:p-6">
-                  <h3 className="font-sans text-lg font-medium tracking-tight text-fg">
-                    <span className="mr-3 font-mono text-xs text-muted">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    {project.title}
-                  </h3>
-
-                  <p className="mt-3 text-sm leading-relaxed text-muted">
-                    {project.pitch}
-                  </p>
-
-                  <p className="mt-6 font-mono text-xs tracking-[0.14em] text-fg uppercase">
-                    What to build
-                  </p>
-                  <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-muted">
-                    {project.build.map((step) => (
-                      <li key={step}>{step}</li>
-                    ))}
-                  </ol>
-
-                  <p className="mt-6 font-mono text-xs tracking-[0.14em] text-fg uppercase">
-                    Tech stack
-                  </p>
-                  <dl className="mt-3 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[8rem_1fr]">
-                    {project.stack.map((row) => (
-                      <div key={row.label} className="contents">
-                        <dt className="font-mono text-xs leading-relaxed text-fg sm:text-sm">
-                          {row.label}
-                        </dt>
-                        <dd className="leading-relaxed text-muted">{row.value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-
-                  <p className="mt-6 rounded-r-xl border-l-2 border-accent bg-accent/[0.04] py-2 pr-3 pl-4 text-sm leading-relaxed text-muted">
-                    <span className="font-medium text-fg">Bonus: </span>
-                    {project.bonus}
-                  </p>
-                </article>
-              ))}
-            </div>
-          </div>
-        ) : unlocked && guide ? (
-          <div className="glass p-6 ring-1 ring-accent/20 sm:p-8">
-            <Label>{resources.unlocked.label}</Label>
-
-            <h2 className="mt-4 font-sans text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
-              {resources.unlocked.heading}
-            </h2>
-
-            <p className="mt-4 max-w-[60ch] leading-relaxed text-muted">
-              {guide.intro}
-            </p>
-
-            <GuideDoc guide={guide} />
-          </div>
-        ) : unlocked && tracks ? (
-          <div className="glass p-6 ring-1 ring-accent/20 sm:p-8">
-            <Label>{resources.unlocked.label}</Label>
-
-            <h2 className="mt-4 font-sans text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
-              {resources.unlocked.heading}
-            </h2>
-
-            <p className="mt-4 max-w-[55ch] leading-relaxed text-muted">
-              {tracks.intro}
-            </p>
-
-            <div className="mt-10 space-y-10">
-              {tracks.items.map((track) => (
-                <section key={track.major}>
-                  <p className="font-mono text-xs tracking-[0.14em] text-fg uppercase">
-                    {track.major}
-                  </p>
-
-                  <div className="mt-4 space-y-4">
-                    {track.projects.map((project, index) => (
-                      <article key={project.title} className="glass p-5 sm:p-6">
-                        <h3 className="font-sans text-lg font-medium tracking-tight text-fg">
-                          <span className="mr-3 font-mono text-xs text-muted">
-                            {String(index + 1).padStart(2, "0")}
-                          </span>
-                          {project.title}
-                        </h3>
-
-                        <p className="mt-3 text-sm leading-relaxed text-muted">
-                          {project.pitch}
-                        </p>
-
-                        <p className="mt-4 text-sm leading-relaxed text-muted">
-                          <span className="font-mono text-xs tracking-[0.14em] text-fg uppercase">
-                            Stack{" "}
-                          </span>
-                          {project.stack}
-                        </p>
-                      </article>
-                    ))}
-                  </div>
-                </section>
-              ))}
-            </div>
-          </div>
-        ) : unlocked ? (
-          <div className="glass p-6 ring-1 ring-accent/20 sm:p-8">
-            <Label>{resources.unlocked.label}</Label>
-
-            <h2 className="mt-4 font-sans text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
-              {resources.unlocked.heading}
-            </h2>
-
-            <p className="mt-4 max-w-[55ch] leading-relaxed text-muted">
-              {bundled ? resources.unlocked.multiNote : resources.unlocked.note}
-            </p>
-
-            {bundled ? (
-              <ul className="mt-7 space-y-3">
-                {links.map((link, index) => (
-                  <li key={link.url}>
-                    <a
-                      href={`/resources/${resource.slug}/open?link=${index}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="glass glass-hover group flex items-baseline gap-4 p-5"
-                    >
-                      <span className="font-mono text-xs text-muted">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-
-                      <span className="flex-1">
-                        <span className="block font-sans text-base text-fg">
-                          {link.label} →
-                        </span>
-                        {link.note && (
-                          <span className="mt-1 block text-sm leading-relaxed text-muted">
-                            {link.note}
-                          </span>
-                        )}
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <div className="mt-7">
-                <Button
-                  href={`/resources/${resource.slug}/open`}
-                  size="lg"
-                  newTab
+          {items.length > 0 && (
+            <ul className="mt-6 space-y-3">
+              {items.map((item) => (
+                <li
+                  key={item}
+                  className="flex gap-3 font-sans text-sm leading-relaxed text-fg"
                 >
-                  {resources.unlocked.button.replace("{noun}", resource.noun)}
-                </Button>
-              </div>
-            )}
+                  <span aria-hidden="true" className="text-muted">
+                    →
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          )}
 
-            <p className="mt-4 font-sans text-xs text-muted">
-              {resources.unlocked.newTabNote}
-            </p>
-          </div>
-        ) : (
-          <div className="glass p-6 sm:p-8">
-            <Label>{resources.gate.label}</Label>
-
-            <h2 className="mt-4 font-sans text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
-              {resources.gate.heading}
-            </h2>
-
-            <p className="mt-4 max-w-[55ch] leading-relaxed text-muted">
-              {resources.gate.support.replace("{noun}", resource.noun)}
-            </p>
-
-            <ResourceGate slug={resource.slug} noun={resource.noun} />
-          </div>
-        )}
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener"
+            className="mt-8 inline-flex h-12 items-center rounded-full btn-primary px-6 font-sans text-sm font-medium"
+          >
+            {resources.preview.button.replace("{noun}", resource.noun)}
+          </a>
+          <p className="mt-3 font-sans text-xs text-muted">
+            {resources.preview.note}
+          </p>
+        </div>
 
         <div className="mt-10">
           <Link

@@ -3,11 +3,11 @@ import { SubscribeForm } from "@/components/SubscribeForm";
 import { Faq } from "@/components/Faq";
 import { LatestIssue } from "@/components/LatestIssue";
 import { Hero, Section } from "@/components/ui";
-import { latestPost } from "@/lib/beehiiv.server";
+import { latestPost } from "@/lib/substack.server";
 import { newsletter } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "digest.md · the newsletter",
+  title: "Drew Manley · Substack",
   description: newsletter.subhead,
 };
 

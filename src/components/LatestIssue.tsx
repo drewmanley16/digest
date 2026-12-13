@@ -1,9 +1,9 @@
-import type { LatestPost } from "@/lib/beehiiv.server";
+import type { LatestPost } from "@/lib/substack.server";
 import { newsletter } from "@/lib/site";
 
 /**
  * Nothing else on the site proves the newsletter exists. Showing a real issue
- * beats describing one, so this renders whenever beehiiv has a published post
+ * beats describing one, so this renders whenever Substack has a published post
  * and disappears quietly when it does not.
  */
 export function LatestIssue({

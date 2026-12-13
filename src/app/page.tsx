@@ -1,10 +1,11 @@
+import Link from "next/link";
 import { Avatar } from "@/components/Avatar";
 import { LatestIssue } from "@/components/LatestIssue";
 import { SubscribeForm } from "@/components/SubscribeForm";
 import { Letter } from "@/components/Letter";
 import { SocialIcon } from "@/components/SocialIcons";
 import { Button, Section } from "@/components/ui";
-import { latestPost } from "@/lib/beehiiv.server";
+import { latestPost } from "@/lib/substack.server";
 import { home, socials } from "@/lib/site";
 
 export default async function HomePage() {
@@ -32,8 +33,14 @@ export default async function HomePage() {
             {home.subhead}
           </p>
 
-          <div className="mt-8">
-            <Button href="#subscribe" size="lg">{home.heroCta}</Button>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <Button href={home.heroCtaHref} size="lg">{home.heroCta}</Button>
+            <a
+              href="#subscribe"
+              className="chip px-5 py-3 font-sans text-sm font-medium text-fg transition-all hover:-translate-y-0.5 hover:bg-white/70"
+            >
+              {home.heroSecondary}
+            </a>
           </div>
 
           <ul className="mt-8 flex items-center gap-3">
@@ -51,6 +58,25 @@ export default async function HomePage() {
               </li>
             ))}
           </ul>
+
+          <div className="mt-16 w-full text-left">
+            <h2 className="text-center font-sans text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
+              {home.explore.heading}
+            </h2>
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+              {home.explore.cards.map((card) => (
+                <li key={card.href}>
+                  <Link
+                    href={card.href}
+                    className="glass block h-full px-6 py-6 transition-all hover:-translate-y-0.5"
+                  >
+                    <h3 className="font-sans text-lg font-semibold text-fg">{card.title} →</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">{card.body}</p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
           <div
             id="subscribe"
